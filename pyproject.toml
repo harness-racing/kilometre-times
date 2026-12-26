@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kilometre-times"
+dynamic = ["version"]
+description = "Compare harness racing times fairly: kilometre times from different racecourses, distances, starts and days on one scale."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Harness Racing API" }]
+keywords = ["harness racing", "trotting", "kilometre time", "km time", "standardbred", "horse racing", "speed ratings", "race times", "sports analytics", "statistics"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+kilometre-times = "kilometre_times.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://harnessracingapi.com"
+Documentation = "https://harnessracingapi.com/documentation"
+Source = "https://github.com/harness-racing/kilometre-times"
+Issues = "https://github.com/harness-racing/kilometre-times/issues"
+Support = "https://harnessracingapi.com/support"
+
+[tool.hatch.version]
+path = "src/kilometre_times/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kilometre_times"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/kilometre_times"]
